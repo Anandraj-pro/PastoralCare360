@@ -1,0 +1,403 @@
+Got it Anand — all captured. Here's the full consolidated draft back to you:
+
+---
+
+# 🏛️ Church CRM — Product Requirements Draft (v0.1)
+
+---
+
+## 1. Member Management
+
+### Member Categories
+| Category | Description |
+|---|---|
+| **Registered Member** | Has filled form, RFID card issued |
+| **Seeder** | First-time visitor OR first-time accepted Jesus as Lord |
+| **Occasional Visitor** | Attends irregularly, no RFID card |
+| **Online Viewer** | Flagged when attendance pattern is sporadic/online only |
+| **Unregistered** | Walked in, photo captured, no form yet |
+
+### Member Profile Fields
+- Name (First, Last), Email, Phone, WhatsApp number
+- House Address, Area
+- Care Group assignment + Care Group Leader name
+- Date of Birth *(role-restricted — see permissions)*
+- Workplace, Age *(role-restricted)*
+- **First church attendance date** *(new)*
+- Member status (Seeder → Active → etc.)
+- RFID Card number + card status (Pending / Printed / Issued / Inactive)
+- Profile photo
+
+### Spiritual Journey Timeline *(new)*
+A chronological timeline per member showing:
+- First visit / salvation date
+- Every pastor / team home visit (date, who visited, comments, prayer requests, spiritual needs)
+- Every phone call or prayer log entry (date, who called, notes)
+- Milestones: baptism, membership, care group join, etc.
+
+---
+
+## 2. Attendance Tracking
+
+### Service Schedule
+| Campus | Day | Time | Language |
+|---|---|---|---|
+| Central | Friday | Evening | — |
+| Central | Sunday | 7:00 AM | English |
+| Central | Sunday | 10:30 AM | Bi-language |
+| West | Sunday | 10:30 AM | — |
+| East | Sunday | 10:30 AM | — |
+| Hitech City | Sunday | 10:30 AM | — |
+
+### RFID Attendance
+- Primary RFID reader + secondary reader (both must sync to same session)
+- **Fix required:** Photo must always load on card scan regardless of which reader picks up the card
+- **Fix required:** Secondary computer reader must push to same backend session in real-time
+- Image capture at point of attendance check-in (live camera feed)
+- Visitor walk-ins: capture photo → create unregistered/visitor record
+
+### Post-Service Dashboard Report
+After each service closes, auto-generate:
+- Total attendance by campus & service slot
+- First-time visitors this session
+- Seeders present
+- Absentee members (regular but missed)
+- Online viewers flagged
+
+---
+
+## 3. RFID Card Workflow
+1. Member onboarded → Seeder status
+2. Pastor completes home visit → logs visit
+3. Pastor approves card issuance in app
+4. App generates card printing request → sent to 3rd party vendor
+5. Card status tracked: *Pending Approval → Approved → Sent to Print → Printed → Issued*
+6. Card linked to member profile with photo
+
+---
+
+## 4. WhatsApp Integration
+- Staff triggers registration link from CRM → WhatsApp message sent to prospect's number
+- Handles flows for:
+  - **New member** — full onboarding form
+  - **Existing member** — update/verify details
+  - **Occasional visitor** — lightweight interest form
+  - **Unregistered** — simple "Who are you?" capture
+- Received form data flows back into CRM automatically
+- Replace current manual process entirely
+
+---
+
+## 5. Role-Based Access & Dashboards
+
+### Permission Tiers
+| Field / Feature | Bishop | Sr. Pastor | Pastor | Pastor's Team | Staff |
+|---|---|---|---|---|---|
+| Full profile (DOB, workplace, age, address) | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Birthday, Area, Care Group | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Spiritual journey timeline | ✅ | ✅ | ✅ | ✅ | ❌ |
+| Attendance reports | ✅ | ✅ | ✅ | Read-only | ❌ |
+| RFID card approval | ✅ | ✅ | ✅ | ❌ | ❌ |
+| AI Editorial / Messages | ✅ | ✅ | View only | ❌ | ❌ |
+| Pastoral Care services | ✅ | ✅ | ✅ | Partial | ❌ |
+
+### AI-Powered Dashboard Features
+- **Bishop View:** AI-generated weekly editorial summarizing congregation's spiritual health, members needing attention, birthday/anniversary highlights, attendance trends, guidance notes "led by the Spirit"
+- **Sr. Pastor / Pastor View:** Member follow-up suggestions, Seeder progress, care group health, upcoming pastoral care events
+- **Short AI Messages:** Encouraging messages for specific members Bishop/Pastor can send via WhatsApp
+- **Attendance Insights:** AI flags members with declining attendance or long absences
+
+---
+
+## 6. Pastoral Care Module
+
+A dedicated section to log and track pastoral services rendered:
+
+- **Marriages** — couple details, date, officiant, venue, notes
+- **House Dedications** — family, address, date, pastor, notes
+- **Hospital / Bereavement Visits**
+- **Baby Dedications / Naming Ceremonies**
+- **Counselling Sessions** *(role-restricted notes)*
+- **Special Prayers / Intercession events**
+- Each linked to member profiles and added to their spiritual timeline
+
+---
+
+## 7. Key Integration Points
+
+| Integration | Purpose |
+|---|---|
+| WhatsApp Business API | Registration links, follow-up messages |
+| RFID Reader (USB/Network) | Attendance check-in, dual-reader sync |
+| Camera / Webcam | Live photo capture at check-in |
+| 3rd Party Card Printer Vendor | Card order workflow tracking |
+| AI (Claude API) | Dashboards, editorials, messages |
+
+---
+
+## Open Questions for Next Session
+1. What platform — web app, mobile app, or both?
+2. Is there an existing database or are we starting fresh?
+3. Which WhatsApp Business provider are you using (or planning to)?
+4. How many concurrent RFID readers per campus?
+5. Should Pastoral Care events be visible to care group leaders?
+6. Any existing member data to migrate in?
+
+---
+
+This is your v0.1 draft Anand. When you're ready we can go deeper on any module — data model, UI wireframes, or start building. 🙏
+
+Perfect. Clean MVP boundary — Member Management + Attendance & RFID on web, Salesforce data migration included. Let me now lay out the full versioned module + feature map for **King's Temple Church 360**.Here's your versioned feature map for **King's Temple Church 360**. Click through the version tabs to explore each release.
+
+The roadmap logic:
+
+**v1.0 MVP** gets you off Salesforce immediately — Member Management, Attendance + RFID (with the dual-reader and photo-display fixes), role-based permissions, and the Salesforce migration all in one go.
+
+**v1.1** automates WhatsApp registration — no more manual link sending, handles all four member types.
+
+**v1.2** layers in the AI dashboards — Bishop gets the editorial + congregation intelligence view, Pastors get follow-up suggestions.
+
+**v2.0** adds the full Pastoral Care module — marriages, house dedications, counselling, and everything else.
+
+**v2.x** is where mobile and future modules land, scoped with the pastor as the product grows.
+
+---
+
+When you're ready, next step would be to go into detailed documentation for **v1.0** — we can do the full PRD, data model / ERD, user stories, or all of the above. What would you like to tackle first?
+
+
+
+Hi want to build a application as a alternative or replace salesforce application used as CRM for our church where bishiop, sr. Pastor and pastor are using to server Church member.Church member has already shared there information and new membership will be filling a physical form with details like name , last name , email , phone number , whatapp phone numberz. House address, area , if existing members then i have give which care group they belongs to or which care group they were connect we need to collect care group leader name. If member is new to church then a journey will be there
+First time visitor or first time accepted Jesus as there lord. They will be marked as seeder, the once our pastor team or care group leader visit their home then we will share some comments in prayer requests and other spiritual needs. This will help sr. Pastors and pastor to track members spiritual journey. This application also will be used to track attendance of members on Friday and sunday. On Friday we have one service at central campus. On sunday we do have services english services in the morning 7am, bi-language at 10:30 am at central campus.  We have 10:30 am service in the west campus, east campus , hitech city campus. This attendence is must and we do track using RFID card. These RFID membership card is issued after pastor visit and approval to proceed with RIID card printing to a third party vendor. We also want to track this with Image capture and marking attendance. If any new visitor came to chruch we just take picture and will track separate category called visitor. Will a flag online viewer if they are visiting one in a while        Save this . I will resume shortlyShow more21 MarOrganized comprehensive church management system requirementsOrganized comprehensive church management system requirementsGot it, Anand — I've saved all of this. Here's a quick summary of what's captured so we're aligned when you return:
+Church CRM — Requirements Snapshot
+Users / Roles: Bishop, Sr. Pastor, Pastor
+Member Management
+
+Onboarding form: name, email, phone, WhatsApp, address, area, care group assignment + leader name
+New member spiritual journey tracking: Seeder status (first-time visitor or first accepted Jesus)
+Pastor home visit logs: comments, prayer requests, spiritual needs
+
+Attendance Tracking
+
+RFID card + image capture
+Campuses & services:
+
+Central — Friday service; Sunday 7am (English), 10:30am (Bi-language)
+West, East, Hitech City — Sunday 10:30am
+
+
+Visitors tracked separately with photo; flagged as online viewer if occasional
+
+RFID Card Workflow
+
+Issued after pastor visit → approval → sent to 3rd party vendor for printing
+Full workflow tracked in the system
+
+
+Take your time — whenever you're ready to resume, we can dive into the data model, user roles/permissions, UI flows, or start building. 🙏Currently we are using other application to read the RFID cards but problem is whenever we swapping cards picture is not shown and secondary computer is reading the RFID card but not application is  not reading it. Once the service is not i want to see this report in dashboard. I want to integrate this with whatps app so that if someone ask for registration form i need to send registoration link from this at the movement we have it manually i want to do it from the same application . So we need to hadle existing mamber, new member, occunatlly visitors. Unregistored users.
+I want to add new fields called when did our member attended our church. And a timeline when did poastor or his team called the person and prayed And i want a AI generated dashboards , and editorial , short messages ,so that bishop can view them and help members as guides by the holy spirt god. Similar dashoard for pastors. Little lower view for pastor ls team , other staff will be getting basic they should not see completed info like dob, where he/she is work age , address. Same time birthday is fine, area he/she belongs, care group leader We have other section called services ubder pastoral care like marriages, house dedications and all other activities which are needed. This is just a draft can understand ans give me draftShow more06:16Synthesized comprehensive Church CRM expansion requirements with role-based access controlsSynthesized comprehensive Church CRM expansion requirements with role-based access controlsGot it Anand — all captured. Here's the full consolidated draft back to you:
+
+🏛️ Church CRM — Product Requirements Draft (v0.1)
+
+1. Member Management
+Member Categories
+CategoryDescriptionRegistered MemberHas filled form, RFID card issuedSeederFirst-time visitor OR first-time accepted Jesus as LordOccasional VisitorAttends irregularly, no RFID cardOnline ViewerFlagged when attendance pattern is sporadic/online onlyUnregisteredWalked in, photo captured, no form yet
+Member Profile Fields
+
+Name (First, Last), Email, Phone, WhatsApp number
+House Address, Area
+Care Group assignment + Care Group Leader name
+Date of Birth (role-restricted — see permissions)
+Workplace, Age (role-restricted)
+First church attendance date (new)
+Member status (Seeder → Active → etc.)
+RFID Card number + card status (Pending / Printed / Issued / Inactive)
+Profile photo
+
+Spiritual Journey Timeline (new)
+A chronological timeline per member showing:
+
+First visit / salvation date
+Every pastor / team home visit (date, who visited, comments, prayer requests, spiritual needs)
+Every phone call or prayer log entry (date, who called, notes)
+Milestones: baptism, membership, care group join, etc.
+
+
+2. Attendance Tracking
+Service Schedule
+CampusDayTimeLanguageCentralFridayEvening—CentralSunday7:00 AMEnglishCentralSunday10:30 AMBi-languageWestSunday10:30 AM—EastSunday10:30 AM—Hitech CitySunday10:30 AM—
+RFID Attendance
+
+Primary RFID reader + secondary reader (both must sync to same session)
+Fix required: Photo must always load on card scan regardless of which reader picks up the card
+Fix required: Secondary computer reader must push to same backend session in real-time
+Image capture at point of attendance check-in (live camera feed)
+Visitor walk-ins: capture photo → create unregistered/visitor record
+
+Post-Service Dashboard Report
+After each service closes, auto-generate:
+
+Total attendance by campus & service slot
+First-time visitors this session
+Seeders present
+Absentee members (regular but missed)
+Online viewers flagged
+
+
+3. RFID Card Workflow
+
+Member onboarded → Seeder status
+Pastor completes home visit → logs visit
+Pastor approves card issuance in app
+App generates card printing request → sent to 3rd party vendor
+Card status tracked: Pending Approval → Approved → Sent to Print → Printed → Issued
+Card linked to member profile with photo
+
+
+4. WhatsApp Integration
+
+Staff triggers registration link from CRM → WhatsApp message sent to prospect's number
+Handles flows for:
+
+New member — full onboarding form
+Existing member — update/verify details
+Occasional visitor — lightweight interest form
+Unregistered — simple "Who are you?" capture
+
+
+Received form data flows back into CRM automatically
+Replace current manual process entirely
+
+
+5. Role-Based Access & Dashboards
+Permission Tiers
+Field / FeatureBishopSr. PastorPastorPastor's TeamStaffFull profile (DOB, workplace, age, address)✅✅✅❌❌Birthday, Area, Care Group✅✅✅✅✅Spiritual journey timeline✅✅✅✅❌Attendance reports✅✅✅Read-only❌RFID card approval✅✅✅❌❌AI Editorial / Messages✅✅View only❌❌Pastoral Care services✅✅✅Partial❌
+AI-Powered Dashboard Features
+
+Bishop View: AI-generated weekly editorial summarizing congregation's spiritual health, members needing attention, birthday/anniversary highlights, attendance trends, guidance notes "led by the Spirit"
+Sr. Pastor / Pastor View: Member follow-up suggestions, Seeder progress, care group health, upcoming pastoral care events
+Short AI Messages: Encouraging messages for specific members Bishop/Pastor can send via WhatsApp
+Attendance Insights: AI flags members with declining attendance or long absences
+
+
+6. Pastoral Care Module
+A dedicated section to log and track pastoral services rendered:
+
+Marriages — couple details, date, officiant, venue, notes
+House Dedications — family, address, date, pastor, notes
+Hospital / Bereavement Visits
+Baby Dedications / Naming Ceremonies
+Counselling Sessions (role-restricted notes)
+Special Prayers / Intercession events
+Each linked to member profiles and added to their spiritual timeline
+
+
+7. Key Integration Points
+IntegrationPurposeWhatsApp Business APIRegistration links, follow-up messagesRFID Reader (USB/Network)Attendance check-in, dual-reader syncCamera / WebcamLive photo capture at check-in3rd Party Card Printer VendorCard order workflow trackingAI (Claude API)Dashboards, editorials, messages
+
+Open Questions for Next Session
+
+What platform — web app, mobile app, or both?
+Is there an existing database or are we starting fresh?
+Which WhatsApp Business provider are you using (or planning to)?
+How many concurrent RFID readers per campus?
+Should Pastoral Care events be visible to care group leaders?
+Any existing member data to migrate in?
+
+
+This is your v0.1 draft Anand. When you're ready we can go deeper on any module — data model, UI wireframes, or start building. 🙏great! i want to improve this requirement detailed and lets do it versions views. name prorject as king's temple church 360 ( keep in mind this branding may change later if pastor ask us to change). lets develop these core modules later on we do have other module comming up next. this MVP we listdown the modules, feature first then jump into acutal documentation06:27Architected MVP framework with versioned views and flexible branding strategyArchitected MVP framework with versioned views and flexible branding strategyLove the name — King's Temple Church 360 has a great ring to it. Smart call to list modules and features first before going into full documentation. Let's structure this properly.
+A few quick questions to shape the MVP scope correctly:Take a moment to answer these — it'll help me lock in the right MVP boundary and version structure before we list everything out. 🙏Q: What platform are we building for MVP? (Select all that apply)
+A: Web first, Mobile laterQ: Do we have existing member data to migrate in?
+A: Yes, from Salesforce exportQ: Which modules are MVP (must-go-live first)? (Select all that apply)
+A: Member Management, Attendance & RFID06:29Architected versioned roadmap with MVP modules and feature progressionArchitected versioned roadmap with MVP modules and feature progressionPerfect. Clean MVP boundary — Member Management + Attendance & RFID on web, Salesforce data migration included. Let me now lay out the full versioned module + feature map for King's Temple Church 360.
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.25s;
+    animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+  }
+VvisualizeVvisualize show_widgetHere's your versioned feature map for King's Temple Church 360. Click through the version tabs to explore each release.
+The roadmap logic:
+v1.0 MVP gets you off Salesforce immediately — Member Management, Attendance + RFID (with the dual-reader and photo-display fixes), role-based permissions, and the Salesforce migration all in one go.
+v1.1 automates WhatsApp registration — no more manual link sending, handles all four member types.
+v1.2 layers in the AI dashboards — Bishop gets the editorial + congregation intelligence view, Pastors get follow-up suggestions.
+v2.0 adds the full Pastoral Care module — marriages, house dedications, counselling, and everything else.
+v2.x is where mobile and future modules land, scoped with the pastor as the product grows.
+
+When you're ready, next step would be to go into detailed documentation for v1.0 — we can do the full PRD, data model / ERD, user stories, or all of the above. What would you like to tackle first?I am new this gathering requrements. help to fetch it. I want to aplication easy to navigation ( less mouse clicks), advanced views (pages or tab), security zero scope for hacking to sealing data from us. for dashboard give sceenshot icon so that if our staff wants to show to bishop we should be using these screenshot or option to export data.  as of now i cannot pay for anything lets try to use free sources. later if we get funding then will be look easy to migrated. these part will be covered once we got approval from bishop.06:37Orchestrated systematic requirement gathering with structured questioning approachOrchestrated systematic requirement gathering with structured questioning approachGreat instinct to pause and gather properly before building — this saves huge rework later. Let me first lock in what you just shared, then walk you through the remaining requirements systematically.
+What you just defined (Non-Functional Requirements):
+
+Navigation — fewest clicks possible, tab/page-based layouts
+Security — zero-trust, no data leakage, role-locked
+Dashboard — screenshot button + export (PDF/image) for staff to share with Bishop
+Stack — 100% free/open-source for now, migration-friendly architecture for later
+Governance — Bishop approval before development begins
+
+Now let me help you gather the rest. These are the areas we still need to cover — answer what you can, skip what you're unsure of:1 stepAnswer whatever you can — even "not sure" helps me flag open items. While you answer, here's a quick cheat sheet of what each answer unlocks:
+Your answerWhat it decidesUser countDatabase sizing, free tier fitHosting preferenceRailway / Render / VPS vs cloudMember login methodWhether we need OTP serviceStaff loginAuth design — Google SSO is free & most secureLanguageUI i18n scopeMember countMigration effort estimateRFID connectionDriver/integration approachExport formatLibrary choice for PDF/imageDomainDeployment target
+Once you answer, I'll compile the full Non-Functional Requirements (NFR) document + a free-stack recommendation for Bishop's approval package — so you walk in with a complete, professional picture. 🙏Q: How many total users will use this system across all roles?
+A: 10–30 usersQ: Where will this app be hosted / run?
+A: Cloud (free tier like AWS/GCP)Q: How should members log in to the registration form? (Select all that apply)
+A: WhatsApp link only (no login)06:39Acknowledged partial responses and prepared to solicit remaining answersAcknowledged partial responses and prepared to solicit remaining answersGot those three locked in. Still waiting on the remaining 6 — go ahead and answer the other two sets when you're ready (the staff login / language / member count batch, and the RFID / export / domain batch).
+While you do that, here's what your first three answers already tell us:
+10–30 users → Free tier is perfectly sufficient. No scaling concerns for MVP. A single lightweight cloud instance handles this easily.
+Cloud free tier → Best fit is Railway or Render (simpler than AWS/GCP, genuinely free for small apps, no credit card traps). Database on Supabase free tier — PostgreSQL, built-in auth, row-level security. All three are migration-friendly if funding comes later.
+WhatsApp link only for members → No member login system needed at all. We generate a unique tokenised link per person (one-time or expiring), they fill the form, it auto-maps to their record. Zero friction, zero password headaches for members.
+Take your time with the rest — even rough answers are fine. 🙏use python as program language because i know it06:40Noted language preference and contextualized Python integrationNoted language preference and contextualized Python integrationPerfect choice — and smart to pick a language you know, especially for a project you'll need to maintain and explain to a team.Added memoryAdded memoryHere's how Python fits across the entire stack — all free, all battle-tested:
+Backend — FastAPI
+Python's fastest web framework. Powers all your APIs, RFID events, WhatsApp webhooks, and role-based logic. You write it like Python, it behaves like a production server.
+Frontend — Jinja2 + HTMX
+Jinja2 is Python's native templating engine (comes with FastAPI). HTMX adds dynamic tab switching, live updates, and "no page reload" behaviour — giving you that advanced navigation feel without needing React or JavaScript expertise. Feels modern, built in Python-world.
+Database — Supabase (PostgreSQL)
+Free tier, built-in row-level security (critical for your role-based field restrictions), and a clean Python SDK. Your "staff can't see DOB" rule is enforced at the database layer itself — not just the UI.
+Auth — Supabase Auth
+Google SSO + email/password both supported free. JWT tokens for session security. Zero custom auth code needed.
+PDF / Screenshot export — WeasyPrint + Pillow
+Both Python libraries. WeasyPrint converts dashboard HTML to PDF. Pillow handles image export. Free, no API calls.
+WhatsApp — Twilio free trial → Meta Cloud API (free)
+Meta's own WhatsApp Cloud API is free for up to 1,000 conversations/month. Python SDK available.
+RFID — evdev / pyserial
+Python libraries that read directly from USB RFID readers. Works on the check-in computer, pushes to your FastAPI backend over LAN.
+
+So your full free stack in one line:
+
+FastAPI + Jinja2 + HTMX → Supabase (PostgreSQL + Auth) → Railway/Render → WhatsApp Cloud API
+
+All Python. All free. All replaceable with paid alternatives when funding arrives — without rewriting the codebase.
+Now go ahead and finish the remaining 6 questions when you're ready — once those are in, I'll compile the full requirements document for Bishop's approval. 🙏yes go on06:41Orchestrated remaining questions across multiple categoriesOrchestrated remaining questions across multiple categoriesLet's finish the remaining 6 questions across two batches:Answer all six together — take your time. Once these are in, I have about 4–5 more open-ended questions (things like offline mode at check-in, data backup expectations, and a few UX preferences) and then we're done gathering. After that I'll produce the full requirements document ready for Bishop's review. 🙏Q: How do Bishop / Pastors / Staff log into the CRM? (Select all that apply)
+A: Email + password, Google login (SSO), Phone OTPQ: What language(s) should the app support? (Select all that apply)
+A: Both English + TeluguQ: How many church members are currently in Salesforce (approx)?
+A: 5,000+06:42Catalogued responses and identified pending inquiriesCatalogued responses and identified pending inquiriesGood, got those three. Key implications right away:
+Auth (Email + Google SSO + OTP) → Supabase Auth handles all three natively, free. Staff can choose their preferred method — Bishop likely uses Google SSO, field staff use OTP.
+English + Telugu → We'll build the UI with i18n support from day one. Python's flask-babel / FastAPI + Babel handles this cleanly. Member-facing forms (WhatsApp registration) in both languages. CRM interface primarily English with Telugu labels where needed.
+5,000+ members → This changes the migration scope significantly. Salesforce exports can be messy at this size — we'll need a proper ETL (Extract, Transform, Load) script in Python to clean, deduplicate, and import. Supabase free tier supports up to 500MB database — should hold 5K members comfortably with all their data.
+
+Now the last 3 — go ahead:These are the last structured questions — after this just 4–5 open-ended ones and we're done gathering. 🙏Q: How are RFID readers connected to the check-in computer? (Select all that apply)
+A: USB (plug and play)Q: Dashboard export — what formats do staff need to share with Bishop? (Select all that apply)
+A: Screenshot (PNG/JPG), Print-friendly view, PDF exportQ: Does the church already have a domain name or website?
+A: Not sure06:44Catalogued responses and plotted remaining inquiry strategyCatalogued responses and plotted remaining inquiry strategyPerfect. Last batch — these are open-ended, just answer in your own words, no right or wrong:These 5 questions cover the last gaps — offline resilience, data safety, deletion governance, confidentiality, and automated pastoral alerts. Once you answer, I have everything needed to compile the full Business Requirements Document (BRD) for King's Temple Church 360 — clean, structured, and ready to put in front of the Bishop. 🙏Q: If the internet goes down at church during a service, what should happen to RFID check-in?
+A: Keep working offline, sync laterQ: How often should member data be backed up?
+A: Once a weekQ: Who is allowed to DELETE a member record permanently? (Select all that apply)
+A: Sr. Pastor + Bishop, No one can delete, only deactivate, System admin only06:45Thought for 1sThought for 1sGot those three. Still need your answers on the last two — sensitive notes visibility and automated alerts:Meanwhile, quick note on what your three answers already locked in:
+Offline RFID check-in → The check-in app on the church computer will store attendance locally in a lightweight SQLite file when offline. Once internet is restored it auto-syncs to Supabase. Zero attendance lost, fully automatic.
+Weekly backup → Supabase has built-in automated backups on free tier. We'll add a weekly Python script that also exports a clean CSV/JSON snapshot to Google Drive as a second safety net — free and readable without any app.
+Delete policy — deactivate only → No hard deletes in the system at all. Members get an is_active = false flag. Only Bishop, Sr. Pastor, and System Admin can deactivate. Deactivated records are hidden from all views but preserved in the database forever. This also protects against accidental data loss. 🙏Q: If a member's spiritual journey notes are sensitive (e.g. counselling), who should see them?
+A: All pastorsQ: Should the system send any automated reminders or alerts? (Select all that apply)
+A: Remind pastor team of pending home visits, Alert pastor when member misses 3+ services, Birthday wishes to members via WhatsApp, Weekly summary email to Bishop06:46Consolidated requirements and prepared next stepsConsolidated requirements and prepared next stepsAll done. Every requirement is now captured. Let me compile the complete picture before we produce the formal document.
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.25s;
+    animation-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+  }
+VvisualizeVvisualize show_widgetRequirements gathering is complete. Every decision is locked in.
+Here's what the two remaining alert answers gave us:
+All 4 automated alerts confirmed — birthday WhatsApp, missed service flag, pending visit reminder, and Bishop's weekly email. All built using Python's APScheduler (free, no external service needed) — it runs inside the FastAPI app itself.
+Sensitive notes → all pastors — any Pastor-level role and above can read spiritual journey notes. Staff and Pastor's Team cannot.
+
+What's next — your call on which to do first:
+
+Full BRD document — formal Word/PDF document structured for Bishop's approval, covering all requirements, modules, version roadmap, tech stack, security posture, and cost breakdown (₹0 to start)
+Data model / ERD — the database schema showing all tables, fields, and relationships before we write a single line of code
+UI wireframes — rough screen layouts for key pages (member profile, attendance check-in, Bishop dashboard) so the pastor can visualise it
+Start building v1.0 — jump straight into the code

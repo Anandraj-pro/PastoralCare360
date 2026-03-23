@@ -1,0 +1,182 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.root{padding:16px 0;font-family:var(--font-sans,sans-serif)}
+.proj{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--color-border-tertiary)}
+.proj-logo{width:40px;height:40px;border-radius:10px;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.proj-name{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.proj-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.status-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.sbadge{font-size:11px;font-weight:500;padding:4px 10px;border-radius:12px}
+.complete{background:#E1F5EE;color:#085041}
+.pending{background:#FAEEDA;color:#633806}
+.section{margin-bottom:18px}
+.sec-title{font-size:12px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:500px){.grid,.grid3{grid-template-columns:1fr}}
+.card{border:1px solid var(--color-border-tertiary);border-radius:10px;padding:12px 14px}
+.card-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:4px}
+.card-value{font-size:13px;font-weight:500;color:var(--color-text-primary);line-height:1.4}
+.card-sub{font-size:11px;color:var(--color-text-secondary);margin-top:3px}
+.pill-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.pill{font-size:11px;padding:2px 8px;border-radius:10px;background:var(--color-background-secondary);color:var(--color-text-secondary);border:1px solid var(--color-border-tertiary)}
+.pill.hi{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC}
+.pill.gr{background:#E1F5EE;color:#085041;border-color:#5DCAA5}
+.pill.am{background:#FAEEDA;color:#633806;border-color:#EF9F27}
+.pill.re{background:#FAECE7;color:#712B13;border-color:#F0997B}
+.rule-row{display:flex;align-items:flex-start;gap:8px;padding:7px 0;border-top:1px solid var(--color-border-tertiary)}
+.rule-row:first-child{border-top:none;padding-top:0}
+.rule-dot{width:6px;height:6px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.rule-text{font-size:12px;color:var(--color-text-secondary);line-height:1.5}
+.rule-text strong{color:var(--color-text-primary);font-weight:500}
+.alert-card{border-left:3px solid;border-radius:0 8px 8px 0;padding:8px 12px;margin-bottom:8px;background:var(--color-background-secondary)}
+.alert-card.purple{border-color:#534AB7}
+.alert-card.green{border-color:#1D9E75}
+.alert-card.amber{border-color:#BA7517}
+.alert-title{font-size:12px;font-weight:500;color:var(--color-text-primary)}
+.alert-desc{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.full{grid-column:1/-1}
+.stack-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--color-border-tertiary)}
+.stack-row:first-child{border-top:none;padding-top:0}
+.stack-layer{font-size:11px;font-weight:500;min-width:90px;color:var(--color-text-secondary)}
+.stack-val{font-size:12px;color:var(--color-text-primary)}
+.stack-free{font-size:10px;padding:1px 6px;border-radius:8px;background:#E1F5EE;color:#085041;margin-left:6px;font-weight:500}
+</style>
+<div class="root">
+  <div class="proj">
+    <div class="proj-logo">⛪</div>
+    <div>
+      <div class="proj-name">King's Temple Church 360</div>
+      <div class="proj-sub">Business Requirements Summary — v1.0 BRD Draft</div>
+    </div>
+  </div>
+
+  <div class="status-bar">
+    <span class="sbadge complete">✓ Requirements gathered</span>
+    <span class="sbadge complete">✓ Stack decided</span>
+    <span class="sbadge complete">✓ Roles defined</span>
+    <span class="sbadge pending">⏳ Bishop approval pending</span>
+    <span class="sbadge pending">⏳ Domain TBD</span>
+  </div>
+
+  <!-- Platform & Scale -->
+  <div class="section">
+    <div class="sec-title">🏗 Platform & scale</div>
+    <div class="grid3">
+      <div class="card"><div class="card-label">Platform</div><div class="card-value">Web App</div><div class="card-sub">Mobile in later phase</div></div>
+      <div class="card"><div class="card-label">CRM users</div><div class="card-value">10–30 users</div><div class="card-sub">Across all roles</div></div>
+      <div class="card"><div class="card-label">Member records</div><div class="card-value">5,000+</div><div class="card-sub">Migrate from Salesforce</div></div>
+      <div class="card"><div class="card-label">Languages</div><div class="card-value">English + Telugu</div><div class="card-sub">i18n from day one</div></div>
+      <div class="card"><div class="card-label">Hosting</div><div class="card-value">Cloud free tier</div><div class="card-sub">Railway / Render</div></div>
+      <div class="card"><div class="card-label">Domain</div><div class="card-value">TBD</div><div class="card-sub">To confirm with pastor</div></div>
+    </div>
+  </div>
+
+  <!-- Tech Stack -->
+  <div class="section">
+    <div class="sec-title">🐍 Tech stack (all free)</div>
+    <div class="card full">
+      <div class="stack-row"><div class="stack-layer">Language</div><div class="stack-val">Python 3.11+</div><span class="stack-free">Free</span></div>
+      <div class="stack-row"><div class="stack-layer">Backend</div><div class="stack-val">FastAPI + Jinja2 + HTMX</div><span class="stack-free">Free</span></div>
+      <div class="stack-row"><div class="stack-layer">Database</div><div class="stack-val">Supabase — PostgreSQL + Row-Level Security</div><span class="stack-free">Free</span></div>
+      <div class="stack-row"><div class="stack-layer">Auth</div><div class="stack-val">Supabase Auth — Email / Google SSO / OTP</div><span class="stack-free">Free</span></div>
+      <div class="stack-row"><div class="stack-layer">Hosting</div><div class="stack-val">Railway or Render</div><span class="stack-free">Free</span></div>
+      <div class="stack-row"><div class="stack-layer">WhatsApp</div><div class="stack-val">Meta WhatsApp Cloud API</div><span class="stack-free">Free 1K/mo</span></div>
+      <div class="stack-row"><div class="stack-layer">RFID</div><div class="stack-val">pyserial (USB) + SQLite offline cache</div><span class="stack-free">Free</span></div>
+      <div class="stack-row"><div class="stack-layer">Export</div><div class="stack-val">WeasyPrint (PDF) + Pillow (PNG/JPG)</div><span class="stack-free">Free</span></div>
+      <div class="stack-row"><div class="stack-layer">Backup</div><div class="stack-val">Supabase auto + weekly Google Drive export</div><span class="stack-free">Free</span></div>
+      <div class="stack-row"><div class="stack-layer">i18n</div><div class="stack-val">Babel (Python) — English + Telugu</div><span class="stack-free">Free</span></div>
+    </div>
+  </div>
+
+  <!-- Auth & Security -->
+  <div class="section">
+    <div class="sec-title">🔐 Auth & security</div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-label">Staff login methods</div>
+        <div class="pill-row">
+          <span class="pill hi">Email + password</span>
+          <span class="pill hi">Google SSO</span>
+          <span class="pill hi">Phone OTP</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Member registration</div>
+        <div class="pill-row">
+          <span class="pill gr">WhatsApp tokenised link</span>
+          <span class="pill gr">No member login</span>
+        </div>
+      </div>
+      <div class="card full">
+        <div class="card-label">Security rules</div>
+        <div class="rule-row"><div class="rule-dot" style="background:#534AB7"></div><div class="rule-text"><strong>Row-level security</strong> enforced at database — not just UI</div></div>
+        <div class="rule-row"><div class="rule-dot" style="background:#534AB7"></div><div class="rule-text"><strong>No hard deletes</strong> — members deactivated only (is_active flag)</div></div>
+        <div class="rule-row"><div class="rule-dot" style="background:#534AB7"></div><div class="rule-text"><strong>Deactivation rights</strong> — Bishop, Sr. Pastor, System Admin only</div></div>
+        <div class="rule-row"><div class="rule-dot" style="background:#534AB7"></div><div class="rule-text"><strong>Sensitive journey notes</strong> — visible to all pastors only</div></div>
+        <div class="rule-row"><div class="rule-dot" style="background:#534AB7"></div><div class="rule-text"><strong>Staff field restriction</strong> — no DOB, address, workplace, age visible</div></div>
+        <div class="rule-row"><div class="rule-dot" style="background:#534AB7"></div><div class="rule-text"><strong>JWT sessions</strong> — auto-expire, no persistent cookies</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RFID & Attendance -->
+  <div class="section">
+    <div class="sec-title">📡 Attendance & RFID</div>
+    <div class="grid">
+      <div class="card">
+        <div class="card-label">Reader type</div>
+        <div class="card-value">USB plug-and-play</div>
+        <div class="card-sub">pyserial driver, multi-reader sync</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Offline mode</div>
+        <div class="card-value">Keep working offline</div>
+        <div class="card-sub">SQLite local cache → auto-sync on reconnect</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Photo on scan</div>
+        <div class="card-value">Always shown</div>
+        <div class="card-sub">Fixed for all readers including secondary</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Visitor capture</div>
+        <div class="card-value">Webcam photo + unregistered record</div>
+        <div class="card-sub">Online viewer flag for irregular attendance</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export & Dashboard -->
+  <div class="section">
+    <div class="sec-title">📤 Export & dashboard sharing</div>
+    <div class="card">
+      <div class="card-label">Formats available to staff</div>
+      <div class="pill-row" style="margin-top:6px">
+        <span class="pill am">PNG / JPG screenshot</span>
+        <span class="pill am">PDF export</span>
+        <span class="pill am">Print-friendly view</span>
+      </div>
+      <div class="card-sub" style="margin-top:8px">One-click export button on every dashboard panel. WhatsApp-shareable image generated from PNG export.</div>
+    </div>
+  </div>
+
+  <!-- Automated Alerts -->
+  <div class="section">
+    <div class="sec-title">🔔 Automated alerts & reminders</div>
+    <div class="alert-card purple"><div class="alert-title">Birthday wishes → member via WhatsApp</div><div class="alert-desc">Auto-sent on member's birthday morning</div></div>
+    <div class="alert-card green"><div class="alert-title">Missed service alert → pastor</div><div class="alert-desc">Triggered when a member misses 3+ consecutive services</div></div>
+    <div class="alert-card amber"><div class="alert-title">Pending home visit reminder → pastor team</div><div class="alert-desc">Sent when a Seeder has no visit logged after 7 days</div></div>
+    <div class="alert-card purple"><div class="alert-title">Weekly summary email → Bishop</div><div class="alert-desc">Every Monday morning — attendance, new members, seeders, pastoral care activity</div></div>
+  </div>
+
+  <!-- Backup -->
+  <div class="section">
+    <div class="sec-title">💾 Data backup</div>
+    <div class="grid">
+      <div class="card"><div class="card-label">Frequency</div><div class="card-value">Weekly</div><div class="card-sub">Supabase auto-backup + Google Drive export</div></div>
+      <div class="card"><div class="card-label">Format</div><div class="card-value">CSV + JSON snapshot</div><div class="card-sub">Readable without any app if needed</div></div>
+    </div>
+  </div>
+</div>
