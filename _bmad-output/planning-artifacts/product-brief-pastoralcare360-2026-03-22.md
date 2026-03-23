@@ -1,5 +1,5 @@
 ---
-stepsCompleted: [1, 2, 3]
+stepsCompleted: [1, 2, 3, 4]
 inputDocuments: ['docs/BRD.md']
 date: 2026-03-22
 author: Bhargavigunnam
@@ -212,3 +212,59 @@ Python/PostgreSQL stack — simple enough for any developer to maintain, documen
 | 5 | CGLs will use a WhatsApp bot | Test with 2-3 actual CGLs | Need alternative input method |
 | 6 | Bishop will welcome data-driven accountability | Discuss with Bishop during approval | System positioned wrong |
 | 7 | 8-15 staff is accurate across campuses | Confirm with each campus | Check-in UX scaled wrong |
+
+---
+
+## Success Metrics
+
+### RFID Attendance Performance (v1.0 — Must Hit)
+
+| Metric | Target | Measurement |
+|---|---|---|
+| Scan-to-photo speed | < 300ms | Automated timing log per scan |
+| Failed scans per service | Zero | Error log count |
+| Card holder capture rate | 100% | Scanned vs. registered card holders present |
+| Offline failover | Invisible to staff | No manual intervention needed during outage |
+| Dual-reader sync | Both readers active simultaneously | Health check per service |
+
+### User Adoption (First 3 Months)
+
+| Metric | Target | Measurement |
+|---|---|---|
+| Pastor login frequency | At least weekly | Usage analytics |
+| Pastor member lookups | At least 3x/week per pastor | Profile view count |
+| Pastor visit notes logged | At least 2/week per pastor | Visit entry count |
+| Staff check-in completion | 100% of services use the system | Session open/close log |
+| Data confidence | Bishop trusts the numbers for pastor meetings | Qualitative — Bishop uses data in at least 2 pastor meetings |
+
+### Bishop Demo Milestone (3 Months Post-Launch)
+
+- Live demo with real member data (not test data)
+- Show attendance trends across all 4 campuses
+- Show member journey timelines with actual visit logs
+- Bishop can identify members needing attention from the data
+- Demo is compelling enough to confirm full project continuation
+
+### Business Objectives (12 Months)
+
+| Objective | Target | Measurement |
+|---|---|---|
+| Salesforce fully retired | 100% — no staff using Salesforce | Zero Salesforce logins for 30 consecutive days |
+| All campuses live | 4/4 campuses using PastoralCare360 | Active service sessions per campus |
+| Member data complete | 95%+ of 5,000 members migrated and active | Database record count vs. Salesforce export |
+| Cost savings | $0 infrastructure cost maintained | Monthly hosting bill |
+| System stability | 99%+ uptime on service days | Uptime monitoring log |
+
+### Key Performance Indicators (Leading Indicators)
+
+| KPI | What It Predicts | Target |
+|---|---|---|
+| Staff satisfaction with check-in | Long-term adoption | No requests to revert to old system after parallel-run |
+| Pastor profile view frequency | Whether the system beats WhatsApp | Increasing week-over-week for first 2 months |
+| Bishop data usage in meetings | Whether data-driven accountability takes hold | References system data in 75%+ of weekly meetings by month 3 |
+| Visit notes per pastor per week | Whether offline data entry works | Trending upward, not flat or declining |
+| Time to first check-in on service day | Operational readiness | Under 2 minutes from session open to first scan |
+
+### Instrumentation Requirement
+
+*All adoption and performance metrics require basic usage analytics and timing logs built into v1.0. This is not optional — without instrumentation, success criteria cannot be evaluated.*
